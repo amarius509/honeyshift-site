@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoneyShift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direcție: miere pe cafea întunecată. Fundal brun-espresso, benzi crem-miere, degradeuri aurii ca în logo, o margine cu picături de miere sub hero.
+   Layout: hero cu simulare interactivă, apoi secțiuni în coloană lată cu grile de carduri. */
+:root{
+  --ink:#17100A; --ink2:#21170D; --ink3:#2D2012; --line:#47331B;
+  --cream:#F8ECD0; --paper:#FFF3D6; --paper2:#FFFAEC; --paper-line:#EBD39A;
+  --amber:#F5B52B; --amber-deep:#8A5200; --mint:#4FD1B0; --rose:#F07167;
+  --muted:#CDB994; --muted-dark:#5C4527;
+  --honey:linear-gradient(180deg,#FFE493 0%,#F8BC24 50%,#E39A0B 100%);
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.band-light{background:var(--paper);color:var(--ink)}
+.band-mid{background:var(--ink2)}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;max-width:20ch}
+h3{font-size:22px;line-height:1.2;font-weight:700}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.band-light .eyebrow{color:var(--amber-deep)}
+.lede{font-size:19px;color:var(--muted);max-width:60ch;margin-top:18px}
+.band-light .lede{color:var(--muted-dark)}
+.sec-head{margin-bottom:48px}
+.note{font-size:14px;color:var(--muted);line-height:1.5}
+.band-light .note{color:var(--muted-dark)}
+.mono{font-family:var(--mono)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(23,16,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em}
+.brand svg{height:54px;width:auto;display:block}
+footer .brand svg{height:70px}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:600;font-size:16px;padding:12px 22px;border-radius:999px;border:2px solid #E39A0B;background:var(--honey);color:#2B1500;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -8px rgba(245,181,43,.7)}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:#E39A0B;box-shadow:none}
+.btn.ghost:hover{background:rgba(245,181,43,.14)}
+.btn.sm{padding:8px 18px;font-size:15px}
+
+/* hero */
+.hero{padding:72px 0 88px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' viewBox='0 0 84 146'%3E%3Cg fill='none' stroke='%23F5B52B' stroke-opacity='.10' stroke-width='2'%3E%3Cpath d='M42 0l42 24v48L42 96 0 72V24zM0 96l42 24v26M84 96L42 120'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(900px 520px at 85% 8%,rgba(245,181,43,.20),transparent 62%),radial-gradient(700px 400px at 0% 100%,rgba(227,154,11,.10),transparent 60%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1;font-weight:800}
+h1 em{font-style:normal;background:var(--honey);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font-family:var(--mono);font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+/* simulation */
+.sim{background:var(--ink2);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.sim-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sim-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--mint)}
+.sim-bar .tag{margin-left:auto;border:1px dashed var(--line);padding:2px 8px;border-radius:6px}
+.files{padding:14px 18px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.file{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13.5px;padding:7px 10px;border-radius:8px;color:var(--muted);border:1px solid transparent}
+.file svg{flex:none}
+.file .trap{margin-left:auto;font-size:11px;letter-spacing:.08em;color:var(--amber)}
+.file.hit{background:rgba(240,113,103,.12);border-color:rgba(240,113,103,.5);color:var(--cream)}
+.sim-actions{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sim-actions .note{font-size:13px}
+.steps{padding:6px 18px 18px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);transition:opacity .4s,transform .4s}
+.step:last-child{border-bottom:0}
+.step.wait{opacity:.22;transform:translateY(6px)}
+.num{width:34px;height:34px;border-radius:50%;border:2px solid var(--amber);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--amber)}
+.step h4{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+.step p{font-size:14.5px;color:var(--cream);margin-top:3px}
+.log{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:4px;word-break:break-word}
+.badge{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;padding:2px 9px;border-radius:6px;vertical-align:1px}
+.b-ok{background:var(--mint);color:#08261F}
+.b-high{background:var(--rose);color:#2A0A07}
+.b-med{background:var(--amber);color:#2B1500}
+.b-plan{background:var(--line);color:var(--cream)}
+.meter{height:8px;border-radius:99px;background:var(--ink3);margin-top:8px;overflow:hidden;max-width:260px}
+.meter i{display:block;height:100%;width:70%;background:var(--rose);border-radius:99px;transition:width .8s}
+.step.wait .meter i{width:0}
+
+/* problem */
+.stats{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch}
+.big{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.big b{font-family:var(--display);font-size:clamp(88px,13vw,150px);line-height:.9;font-weight:800;background:var(--honey);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+.big p{font-size:21px;max-width:28ch}
+.facts{display:grid;gap:16px}
+.fact{border-left:4px solid var(--amber);padding:6px 0 6px 20px;font-size:18px}
+.fact b{color:var(--amber);font-family:var(--display);font-size:26px}
+
+/* how */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{min-width:0;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--amber)}
+.card p{font-size:15.5px;color:var(--muted)}
+.band-light .card{background:var(--paper2);border-color:var(--paper-line)}
+.band-light .card p{color:var(--muted-dark)}
+.band-light .card .k{color:var(--amber-deep)}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;font-family:var(--mono);font-size:14px}
+.pipe span.n{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--ink2)}
+.pipe span.a{color:var(--amber)}
+.claim{margin-top:36px;border-left:6px solid var(--amber);padding:6px 0 6px 24px;font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.15}
+
+/* dashboard mock */
+.dash{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ink2);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.dash-top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--ink3);border-bottom:1px solid var(--line);font-size:14px}
+.dash-top .tag{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);border:1px dashed var(--line);padding:2px 8px;border-radius:6px}
+.dash-grid{display:grid;grid-template-columns:260px 1.1fr 1fr;gap:0}
+.pane{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
+.pane:last-child{border-right:0}
+.pane h4{font-size:12.5px;font-family:var(--mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.health{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+.health b.v{font-family:var(--display);font-size:30px;color:var(--mint);letter-spacing:-.01em}
+.kv{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);gap:8px}
+.kv span:last-child{color:var(--cream);font-family:var(--mono);font-size:13px}
+.inc{display:grid;grid-template-columns:5px 1fr auto;gap:12px;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 0;overflow:hidden}
+.inc i{align-self:stretch;background:var(--rose)}
+.inc.m i{background:var(--amber)}
+.inc.r i{background:var(--mint)}
+.inc.sel{border-color:var(--amber)}
+.inc div b{font-size:14.5px;font-weight:600;display:block}
+.inc div span{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.ev{display:grid;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.ev li{display:flex;gap:10px;padding:8px 10px;background:var(--ink);border-radius:8px;border:1px solid var(--line)}
+.ev li b{color:var(--cream);font-weight:500}
+.btn-mini{align-self:flex-start;font-family:var(--body);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--mint);color:var(--mint);background:transparent}
+.btn-mini.am{border-color:var(--amber);color:var(--amber)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+
+/* status board */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{border-radius:18px;padding:28px;border:1px solid var(--line);background:var(--ink2);display:flex;flex-direction:column;gap:14px}
+.col.now{border:2px solid var(--mint)}
+.col h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.col li{padding:9px 0;border-top:1px dashed var(--line);font-size:15.5px}
+.col li small{display:block;color:var(--muted);font-size:13.5px}
+.col li:first-child{border-top:0}
+
+/* market */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.nums .card b{font-family:var(--display);font-size:46px;line-height:1;font-weight:800;color:var(--amber-deep);letter-spacing:-.03em}
+.nums .card p{color:var(--muted-dark)}
+.who{margin-top:32px;font-size:19px;max-width:70ch}
+
+/* competitors */
+.tbl{overflow-x:auto;border:1px solid var(--paper-line);border-radius:16px;background:var(--paper2)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:15.5px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--paper-line);vertical-align:top}
+th{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dark);background:#F8EBC8}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+th.us,td.us{background:#FFE9A8;color:var(--ink);font-weight:600}
+th.us{color:var(--amber-deep)}
+.band-light .note{margin-top:14px}
+
+/* why */
+.why{display:grid;gap:10px}
+.why li{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:18px 24px}
+.why b{font-family:var(--display);font-size:20px}
+.why p{color:var(--muted);font-size:15.5px}
+
+/* roadmap */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.stage{position:relative;padding-top:26px}
+.stage::before{content:"";position:absolute;top:7px;left:0;right:-16px;height:2px;background:var(--amber-deep)}
+.stage:last-child::before{right:0}
+.stage::after{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--amber);border:3px solid var(--paper)}
+.stage.est::after{background:var(--paper);border-color:var(--amber-deep)}
+.stage .card{height:100%}
+.stage .when{font-weight:600;font-size:15px}
+.stage ul{display:grid;gap:4px;font-size:15px;color:var(--muted-dark);padding-left:18px;list-style:disc}
+.targets{margin-top:44px}
+.targets h3{margin-bottom:16px}
+.tgt{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tgt .card b{font-family:var(--display);font-size:34px;color:var(--amber-deep);line-height:1}
+
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier .p{font-family:var(--display);font-size:52px;font-weight:800;line-height:1;background:var(--honey);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.tier .p small{font-size:16px;font-family:var(--body);font-weight:500;color:var(--muted);letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.tier.rec{border:2px solid var(--amber)}
+.tier ul{display:grid;gap:8px;font-size:15.5px;color:var(--muted)}
+.tier li::before{content:"✓ ";color:var(--mint);font-weight:700}
+.est-flag{display:inline-block;margin-top:24px;padding:10px 16px;border:1px dashed var(--amber);border-radius:10px;color:var(--amber);font-size:15px}
+.cmp{margin-top:20px;font-size:17px;color:var(--cream)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.team .card h3{font-size:24px}
+.tel{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--amber-deep);text-decoration:none;border-bottom:2px solid var(--paper-line);align-self:flex-start}
+.tel:hover{border-bottom-color:var(--amber-deep)}
+.team .role{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--amber-deep)}
+
+/* ask */
+.ask{background:linear-gradient(180deg,#FFD263 0%,#F5B52B 55%,#E8A01A 100%);color:var(--ink);position:relative}
+.ask .eyebrow{color:var(--ink)}
+.ask h2{max-width:22ch}
+.ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ask-card{background:var(--ink);color:var(--cream);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.ask-card .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--amber)}
+.ask-card p{color:var(--muted);font-size:15.5px}
+.ask-card b.amt{font-family:var(--display);font-size:40px;color:var(--amber);line-height:1}
+.contact{margin-top:32px;font-size:17px;font-weight:500}
+.contact span{font-family:var(--mono);background:rgba(23,16,10,.14);padding:3px 10px;border-radius:6px}
+
+/* footer */
+footer{padding:64px 0 48px;background:var(--ink);border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h4{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;font-weight:500}
+footer ul{display:grid;gap:8px;font-size:15px;color:var(--muted)}
+footer a{color:var(--cream)}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+
+/* miere: marcaje hexagonale și picături */
+.eyebrow::before{content:"";display:inline-block;width:12px;height:14px;margin-right:10px;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:-2px}
+.ask .eyebrow::before{background:var(--ink)}
+.stage ul{list-style:none;padding-left:0}
+.stage li{position:relative;padding-left:20px}
+.stage li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:12px;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card{box-shadow:inset 0 1px 0 rgba(255,228,147,.08)}
+.band-light .card{box-shadow:0 1px 0 rgba(138,82,0,.06),0 12px 28px -18px rgba(138,82,0,.35)}
+.drip{position:absolute;left:0;right:0;top:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%2264%22 viewBox=%220 0 360 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E39A0B%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FFD263%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0 L0 12 L41.0 12 C53.0 12 57.0 18 57.0 28 L57.0 45.0 A13.0 13.0 0 0 0 83.0 45.0 L83.0 28 C83.0 18 87.0 12 99.0 12 L149.0 12 C161.0 12 165.0 18 165.0 28 L165.0 28.0 A10.0 10.0 0 0 0 185.0 28.0 L185.0 28 C185.0 18 189.0 12 201.0 12 L259.0 12 C271.0 12 275.0 18 275.0 28 L275.0 47.0 A15.0 15.0 0 0 0 305.0 47.0 L305.0 28 C305.0 18 309.0 12 321.0 12 L360 12 L360 0 Z%22 fill=%22url%28%23g%29%22/%3E%3Crect x=%2261.0%22 y=%2228%22 width=%223%22 height=%224%22 rx=%221.5%22 fill=%22%23fff%22 fill-opacity=%22.45%22/%3E%3Crect x=%22169.0%22 y=%2228%22 width=%223%22 height=%22-10%22 rx=%221.5%22 fill=%22%23fff%22 fill-opacity=%22.45%22/%3E%3Crect x=%22279.0%22 y=%2228%22 width=%223%22 height=%224%22 rx=%221.5%22 fill=%22%23fff%22 fill-opacity=%22.45%22/%3E%3C/svg%3E") repeat-x 0 0/360px 64px;pointer-events:none}
+#problema{position:relative;padding-top:132px}
+.ask::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' viewBox='0 0 84 146'%3E%3Cg fill='none' stroke='%2317100A' stroke-opacity='.08' stroke-width='2'%3E%3Cpath d='M42 0l42 24v48L42 96 0 72V24zM0 96l42 24v26M84 96L42 120'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.ask .wrap{position:relative}
+.claim{border-image:linear-gradient(180deg,#FFE493,#E39A0B) 1}
+@media (max-width:980px){
+  .hero .wrap,.stats,.foot{grid-template-columns:1fr}
+  .four,.stages,.tgt{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:1fr}
+  .pane{border-right:0;border-bottom:1px solid var(--line)}
+  .board,.nums,.price,.team,.ask-grid,.three{grid-template-columns:1fr}
+  .why li{grid-template-columns:1fr;gap:8px}
+  .nav-links{display:none}
+  .nav .btn{margin-left:auto}
+}
+@media (max-width:560px){
+  section{padding:68px 0}
+  .four,.stages,.tgt{grid-template-columns:1fr}
+  .stage::before{display:none}
+  .cta-row .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .step,.meter i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HoneyShift, început de pagină"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477.4 137.5" role="img" aria-label="HoneyShift" xmlns:c2pa="http://c2pa.org/manifest"><defs>
+<linearGradient id="hscn" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFE493"/><stop offset=".45" stop-color="#F8BC24"/><stop offset="1" stop-color="#E39A0B"/></linearGradient>
+<linearGradient id="hson" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F9C957"/><stop offset=".5" stop-color="#EBA118"/><stop offset="1" stop-color="#C77A08"/></linearGradient>
+<linearGradient id="hsdn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77A08"/><stop offset=".55" stop-color="#E9A01A"/><stop offset="1" stop-color="#F8BC24"/></linearGradient>
+<linearGradient id="hsgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="hswn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDD7A"/><stop offset="1" stop-color="#F2A81D"/></linearGradient></defs><path d="M47.00 104.50 L47.00 106.90 C47.00 111.30 49.80 112.50 49.80 117.70 L49.80 124.90 A6.00 6.00 0 1 0 57.80 124.90 L57.80 117.70 C57.80 112.50 60.60 111.30 60.60 106.90 L60.60 104.50 Z" fill="url(#hsdn)" stroke-linejoin="round"/><rect x="51.40" y="116.90" width="1.40" height="10.00" rx="0.60" fill="#fff" fill-opacity=".5"/><polygon points="103.80,75.07 95.40,89.62 78.60,89.62 70.20,75.07 78.60,60.52 95.40,60.52" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="97.42,73.07 92.21,82.09 81.79,82.09 76.58,73.07 81.79,64.05 92.21,64.05" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,92.39 65.40,106.94 48.60,106.94 40.20,92.39 48.60,77.84 65.40,77.84" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="67.42,90.39 62.21,99.41 51.79,99.41 46.58,90.39 51.79,81.37 62.21,81.37" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="43.80,75.07 35.40,89.62 18.60,89.62 10.20,75.07 18.60,60.52 35.40,60.52" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="37.42,73.07 32.21,82.09 21.79,82.09 16.58,73.07 21.79,64.05 32.21,64.05" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="43.80,40.43 35.40,54.98 18.60,54.98 10.20,40.43 18.60,25.88 35.40,25.88" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="37.42,38.43 32.21,47.45 21.79,47.45 16.58,38.43 21.79,29.41 32.21,29.41" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,23.11 65.40,37.66 48.60,37.66 40.20,23.11 48.60,8.56 65.40,8.56" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="67.42,21.11 62.21,30.13 51.79,30.13 46.58,21.11 51.79,12.09 62.21,12.09" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="103.80,40.43 95.40,54.98 78.60,54.98 70.20,40.43 78.60,25.88 95.40,25.88" fill="url(#hson)" stroke="url(#hson)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="97.42,38.43 92.21,47.45 81.79,47.45 76.58,38.43 81.79,29.41 92.21,29.41" fill="url(#hsgn)" fill-opacity=".55" stroke="url(#hsgn)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,57.75 65.40,72.30 48.60,72.30 40.20,57.75 48.60,43.20 65.40,43.20" fill="url(#hscn)" stroke="url(#hscn)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="68.09,55.75 62.54,65.35 51.46,65.35 45.91,55.75 51.46,46.15 62.54,46.15" fill="url(#hsgn)" stroke="url(#hsgn)" stroke-width="2.40" stroke-linejoin="round"/><path d="M49.00 58.55 L55.00 64.95 L66.20 51.35" fill="none" stroke="#4A2800" stroke-width="4.20" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="49.80" cy="47.75" rx="2.60" ry="1.40" fill="#fff" fill-opacity=".85" transform="rotate(-25 49.80 47.75)"/><path d="M159.936 79.50861615137755V37.26861615137755H170.24V79.50861615137755ZM132.416 79.50861615137755V37.26861615137755H142.72V79.50861615137755ZM138.688 62.35661615137755V54.03661615137755H164.096V62.35661615137755Z M192.96 80.40461615137755Q187.84 80.40461615137755 183.904 78.42061615137754Q179.968 76.43661615137755 177.728 72.46861615137755Q175.488 68.50061615137756 175.488 62.54861615137755Q175.488 56.59661615137755 177.728 52.66061615137755Q179.968 48.72461615137755 183.93599999999998 46.77261615137755Q187.904 44.82061615137755 193.024 44.82061615137755Q198.144 44.82061615137755 202.112 46.80461615137755Q206.07999999999998 48.78861615137755 208.32 52.72461615137755Q210.56 56.66061615137755 210.56 62.61261615137755Q210.56 68.69261615137755 208.256 72.66061615137755Q205.952 76.62861615137756 201.952 78.51661615137755Q197.952 80.40461615137755 192.96 80.40461615137755ZM193.28 72.91661615137755Q195.584 72.91661615137755 197.12 71.86061615137756Q198.656 70.80461615137756 199.424 68.62861615137756Q200.192 66.45261615137755 200.192 63.25261615137755Q200.192 59.860616151377556 199.36 57.52461615137756Q198.528 55.18861615137755 196.89600000000002 53.940616151377554Q195.264 52.69261615137755 192.704 52.69261615137755Q190.528 52.69261615137755 188.95999999999998 53.74861615137755Q187.392 54.80461615137755 186.624 56.980616151377546Q185.856 59.15661615137755 185.856 62.42061615137755Q185.856 67.66861615137755 187.808 70.29261615137756Q189.76 72.91661615137755 193.28 72.91661615137755Z M215.296 79.50861615137755V59.15661615137755V45.71661615137755H223.616L223.744 55.63661615137755H225.024Q225.856 52.05261615137755 227.392 49.62061615137755Q228.928 47.18861615137755 231.296 46.00461615137755Q233.66400000000002 44.82061615137755 236.864 44.82061615137755Q242.816 44.82061615137755 245.92000000000002 48.980616151377546Q249.024 53.14061615137755 249.024 62.22861615137755V79.50861615137755H238.656V63.38061615137755Q238.656 58.13261615137755 237.152 55.73261615137755Q235.648 53.33261615137755 232.704 53.33261615137755Q230.272 53.33261615137755 228.704 54.80461615137755Q227.136 56.27661615137755 226.368 58.708616151377555Q225.6 61.14061615137755 225.6 64.14861615137755V79.50861615137755Z M271.23199999999997 80.40461615137755Q267.008 80.40461615137755 263.67999999999995 79.28461615137755Q260.352 78.16461615137756 258.01599999999996 75.98861615137756Q255.67999999999998 73.81261615137755 254.464 70.61261615137755Q253.248 67.41261615137755 253.248 63.25261615137755Q253.248 59.220616151377556 254.432 55.82861615137755Q255.61599999999999 52.43661615137755 257.82399999999996 49.97261615137755Q260.032 47.50861615137755 263.264 46.16461615137755Q266.496 44.82061615137755 270.52799999999996 44.82061615137755Q274.62399999999997 44.82061615137755 277.72799999999995 46.13261615137755Q280.832 47.44461615137755 282.84799999999996 50.00461615137755Q284.864 52.56461615137755 285.82399999999996 56.24461615137755Q286.784 59.92461615137755 286.464 64.66061615137755L260.032 64.85261615137755V59.476616151377556L280.57599999999996 59.28461615137755L276.928 61.78061615137755Q277.376 58.580616151377555 276.544 56.56461615137755Q275.712 54.54861615137755 274.11199999999997 53.62061615137755Q272.512 52.69261615137755 270.656 52.69261615137755Q268.416 52.69261615137755 266.72 53.90861615137755Q265.024 55.12461615137755 264.06399999999996 57.428616151377554Q263.104 59.732616151377556 263.104 63.06061615137755Q263.104 68.30861615137755 265.376 70.67661615137754Q267.64799999999997 73.04461615137755 271.168 73.04461615137755Q272.896 73.04461615137755 274.048 72.56461615137755Q275.2 72.08461615137755 275.936 71.34861615137754Q276.67199999999997 70.61261615137755 277.08799999999997 69.71661615137755Q277.504 68.82061615137755 277.76 67.98861615137756L286.71999999999997 69.90861615137756Q286.20799999999997 72.27661615137755 285.08799999999997 74.19661615137755Q283.96799999999996 76.11661615137756 282.08 77.52461615137756Q280.192 78.93261615137756 277.536 79.66861615137756Q274.88 80.40461615137755 271.23199999999997 80.40461615137755Z M304.448 91.28461615137755Q301.888 91.28461615137755 299.2 90.83661615137754Q296.512 90.38861615137755 294.11199999999997 89.52461615137756Q291.712 88.66061615137755 289.984 87.25261615137755L292.48 78.10061615137755Q294.72 80.21261615137755 297.88800000000003 81.23661615137755Q301.056 82.26061615137755 304.0 82.26061615137755Q307.392 82.26061615137755 309.6 80.94861615137755Q311.808 79.63661615137755 312.99199999999996 76.91661615137755Q314.176 74.19661615137755 314.368 70.16461615137756L314.688 64.59661615137755H313.152Q312.576 68.75661615137756 311.136 71.38061615137755Q309.696 74.00461615137755 307.488 75.25261615137755Q305.28 76.50061615137756 302.272 76.50061615137756Q298.56 76.50061615137756 296.06399999999996 74.64461615137756Q293.568 72.78861615137755 292.32 69.04461615137755Q291.072 65.30061615137755 291.072 59.732616151377556V45.71661615137755H301.44V57.172616151377554Q301.44 63.06061615137755 302.624 65.58861615137755Q303.808 68.11661615137756 306.368 68.11661615137756Q307.712 68.11661615137756 308.79999999999995 67.34861615137756Q309.888 66.58061615137755 310.65599999999995 65.17261615137755Q311.424 63.76461615137755 311.84 61.748616151377554Q312.256 59.732616151377556 312.256 57.23661615137755V45.71661615137755H322.56V70.54861615137756Q322.56 74.58061615137755 321.824 77.90861615137754Q321.088 81.23661615137755 319.648 83.73261615137756Q318.20799999999997 86.22861615137755 316.032 87.92461615137755Q313.856 89.62061615137755 310.976 90.45261615137755Q308.096 91.28461615137755 304.448 91.28461615137755Z" fill="url(#hswn)"/><path d="M346.30400000000003 80.40461615137755Q342.208 80.40461615137755 338.88 79.63661615137755Q335.552 78.86861615137755 333.12 77.30061615137755Q330.688 75.73261615137756 329.28 73.30061615137755Q327.872 70.86861615137755 327.616 67.66861615137755L336.64 64.66061615137755Q336.832 67.34861615137756 338.176 69.14061615137754Q339.52 70.93261615137754 341.79200000000003 71.79661615137755Q344.064 72.66061615137755 346.88 72.66061615137755Q349.568 72.66061615137755 351.392 71.98861615137756Q353.216 71.31661615137756 354.144 70.26061615137755Q355.072 69.20461615137755 355.072 67.98861615137756Q355.072 66.58061615137755 353.856 65.65261615137754Q352.64 64.72461615137755 350.528 64.05261615137755Q348.416 63.38061615137755 345.6 62.74061615137755Q342.4 61.97261615137755 339.328 61.07661615137755Q336.25600000000003 60.18061615137755 333.76 58.74061615137755Q331.264 57.300616151377554 329.824 55.028616151377555Q328.384 52.75661615137756 328.384 49.300616151377554Q328.384 45.39661615137755 330.36800000000005 42.51661615137755Q332.35200000000003 39.63661615137755 336.192 38.00461615137755Q340.032 36.37261615137755 345.664 36.37261615137755Q351.232 36.37261615137755 355.136 37.97261615137755Q359.04 39.57261615137755 361.15200000000004 42.42061615137755Q363.264 45.26861615137755 363.456 49.044616151377554L354.24 51.66861615137755Q354.24 49.812616151377554 353.632 48.40461615137755Q353.024 46.99661615137755 351.93600000000004 46.068616151377555Q350.848 45.14061615137755 349.24800000000005 44.66061615137755Q347.648 44.18061615137755 345.6 44.18061615137755Q343.168 44.18061615137755 341.472 44.75661615137755Q339.776 45.33261615137755 338.944 46.26061615137755Q338.112 47.18861615137755 338.112 48.40461615137755Q338.112 49.940616151377554 339.424 50.93261615137755Q340.736 51.92461615137755 343.00800000000004 52.596616151377546Q345.28000000000003 53.26861615137755 348.032 53.90861615137755Q350.784 54.48461615137755 353.728 55.348616151377556Q356.672 56.21261615137755 359.232 57.62061615137755Q361.79200000000003 59.02861615137755 363.36 61.428616151377554Q364.928 63.82861615137755 364.928 67.47661615137756Q364.928 71.38061615137755 362.848 74.29261615137756Q360.76800000000003 77.20461615137755 356.608 78.80461615137756Q352.448 80.40461615137755 346.30400000000003 80.40461615137755Z M369.92 79.50861615137755V58.00461615137755V33.428616151377554H380.224V43.98861615137755Q380.224 45.26861615137755 380.128 46.64461615137755Q380.032 48.02061615137755 379.808 49.46061615137755Q379.584 50.90061615137755 379.36 52.37261615137755Q379.136 53.84461615137755 378.816 55.25261615137755H380.352Q381.248 52.116616151377556 382.592 49.78061615137756Q383.936 47.44461615137755 386.11199999999997 46.13261615137755Q388.288 44.82061615137755 391.68 44.82061615137755Q397.696 44.82061615137755 400.672 49.01261615137755Q403.648 53.20461615137755 403.648 61.90861615137755V79.50861615137755H393.28V63.63661615137755Q393.28 58.452616151377555 391.77599999999995 55.860616151377556Q390.272 53.26861615137755 387.2 53.26861615137755Q384.832 53.26861615137755 383.296 54.74061615137755Q381.76 56.21261615137755 380.99199999999996 58.67661615137755Q380.224 61.14061615137755 380.224 64.14861615137755V79.50861615137755Z M409.79200000000003 79.50861615137755V45.71661615137755H420.096V79.50861615137755ZM414.976 40.98061615137756Q412.032 40.98061615137756 410.46399999999994 39.732616151377556Q408.89599999999996 38.48461615137756 408.89599999999996 36.180616151377556Q408.89599999999996 33.74861615137756 410.46399999999994 32.50061615137756Q412.032 31.25261615137756 414.976 31.25261615137756Q417.984 31.25261615137756 419.552 32.50061615137756Q421.12 33.74861615137756 421.12 36.116616151377556Q421.12 38.48461615137756 419.552 39.732616151377556Q417.984 40.98061615137756 414.976 40.98061615137756Z M429.37600000000003 79.50861615137755V58.580616151377555H424.192V51.092616151377555L433.408 51.476616151377556V50.26061615137755Q430.976 49.812616151377554 429.408 48.62861615137756Q427.84000000000003 47.44461615137755 427.136 45.84461615137755Q426.432 44.24461615137755 426.432 42.388616151377555Q426.432 39.57261615137755 427.904 37.556616151377554Q429.37600000000003 35.54061615137755 432.064 34.452616151377555Q434.752 33.364616151377554 438.336 33.364616151377554Q441.47200000000004 33.364616151377554 444.03200000000004 34.10061615137755Q446.592 34.83661615137755 448.12800000000004 35.92461615137755L447.552 45.20461615137755Q445.952 44.11661615137755 443.93600000000004 43.41261615137755Q441.92 42.70861615137755 440.192 42.70861615137755Q438.40000000000003 42.70861615137755 437.184 43.63661615137755Q435.968 44.56461615137755 435.968 46.67661615137755Q435.968 48.34061615137755 436.704 49.172616151377554Q437.44 50.00461615137755 438.528 50.29261615137755Q439.616 50.580616151377555 440.704 50.580616151377555H448.12800000000004V58.580616151377555H439.42400000000004V79.50861615137755Z M464.832 80.34061615137755Q458.88 80.34061615137755 456.06399999999996 77.17261615137755Q453.248 74.00461615137755 453.248 67.02861615137755V53.78061615137755H448.448L448.64 45.78061615137755H452.096Q454.144 45.71661615137755 455.20000000000005 45.14061615137755Q456.25600000000003 44.56461615137755 456.512 42.96461615137755L457.344 38.22861615137755H463.168V45.71661615137755H471.296V54.10061615137755H463.168V66.58061615137755Q463.168 68.75661615137756 464.22400000000005 69.78061615137756Q465.28000000000003 70.80461615137756 467.456 70.80461615137756Q468.672 70.80461615137756 469.76 70.54861615137756Q470.848 70.29261615137756 471.552 69.84461615137755V79.38061615137755Q469.504 80.02061615137755 467.808 80.18061615137755Q466.112 80.34061615137755 464.832 80.34061615137755Z" fill="#F7EBD0"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5OTYwOTVjMy1kNDY5LTQyMzItYjZkMi0wZmI5MGU1OWY1MzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNZTYNAnB4MEW6v+y4mqbm4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MmU0MDg0Yi1lNDFmLTRjZjEtOWNjMi1iMDdiNTM1OWY2NDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxvxT38iVpCf5swfR5mNEKwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1SLcm477ZtXHujNHt7XS1bC1pMRTYa5PtmA/R9LSYkakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHmFM0RUKx3sHpm0EDm2fTUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH01HHX7EsTEmyM/Nn5walfOwemunH9cYo3Izmj1vm6UZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT0RZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk5NjA5NWMzLWQ0NjktNDIzMi1iNmQyLTBmYjkwZTU5ZjUzOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJkMDc3M2NkLTExMjgtNGZkMS1iMDc2LTQ3NjQ4NmE1MTQ5YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDVItybjvtm1ce6M0e3tdLVsLWkxFNhrk+2YD9H0tJiRqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLJ3AZJDsknwqecQAbBOzoszWNl9iE4kqZBSt6Vy9lG+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsNJBWW5YqLKZZm39NRVSqm30uYqAYt+Zu+UFkU82qwF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOS6C6qGCXAM/B863pPMtdCTW5+JyDCK57HjtENd9CsBFTeilUzqVZCBKqx59fICr0Y+HYEVpxbZlR86eMvezaE=</c2pa:manifest></metadata></svg></a>
+    <nav class="nav-links" aria-label="Secțiuni">
+      <a href="#problema">Problema</a>
+      <a href="#cum">Cum funcționează</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#stare">Ce merge acum</a>
+      <a href="#competitori">Competitori</a>
+      <a href="#etape">Etape</a>
+      <a href="#preturi">Prețuri</a>
+      <a href="#echipa">Echipa</a>
+    </nav>
+    <a class="btn sm" href="#cerem">Cere un pilot</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Verified cyber deception pentru IMM-uri</p>
+      <h1>Nu doar detectăm intruziunile. <em>Dovedim că detectăm.</em></h1>
+      <p class="lede">HoneyShift pune documente-capcană cu date fictive pe stațiile firmei tale. Când cineva le atinge, afli în aproximativ 2 secunde, iar sistemul verifică singur că alerta chiar ajunge la tine.</p>
+      <div class="cta-row">
+        <a class="btn" href="#sim-btn">Simulează o atingere</a>
+        <a class="btn ghost" href="#cum">Vezi cum funcționează</a>
+      </div>
+      <div class="chips" aria-label="Cuvinte cheie">
+        <span class="chip">Detect</span><span class="chip">Verify</span><span class="chip">Understand</span><span class="chip">Respond</span>
+      </div>
+    </div>
+
+    <div class="sim" aria-label="Simulare interactivă a unei atingeri de capcană">
+      <div class="sim-bar"><span class="dot"></span>/srv/honeyfiles · monitorizat<span class="tag">simulare ilustrativă</span></div>
+      <div class="files" id="files">
+        <div class="file" data-f="0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h6l4 4v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Employee_Salaries.csv<span class="trap">CAPCANĂ</span></div>
+        <div class="file"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h6l4 4v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Passwords_Backup.docx<span class="trap">CAPCANĂ</span></div>
+        <div class="file"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h6l4 4v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Client_Contracts.pdf<span class="trap">CAPCANĂ</span></div>
+      </div>
+      <div class="sim-actions">
+        <button class="btn sm" id="sim-btn" type="button">Simulează o atingere</button>
+        <p class="note" id="sim-note">Rezultatul unei rulări. Apasă ca s-o vezi din nou.</p>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step" data-s="0"><div class="num">1</div><div><h4>Detect</h4><p>Cineva deschide <b>Employee_Salaries.csv</b>.</p><p class="log">FILE_OPENED · source=inotify · <span id="t0">+1,9 s</span><br>process_name=null (inotify nu oferă procesul)</p></div></div>
+        <div class="step" data-s="1"><div class="num">2</div><div><h4>Verify</h4><p>HoneyHealth confirmă lanțul fișier → agent → server → alertă. <span class="badge b-ok">VERIFIED</span></p><p class="log">SHA-256 al capcanei: potrivit · agent ONLINE</p></div></div>
+        <div class="step" data-s="2"><div class="num">3</div><div><h4>Understand</h4><p>Incident nou, risc <b>70 / 100</b> <span class="badge b-high">HIGH</span></p><div class="meter" role="img" aria-label="Risc 70 din 100"><i></i></div><p class="log">Motiv: un document-capcană nu are niciun motiv legitim să fie deschis.</p></div></div>
+        <div class="step" data-s="3"><div class="num">4</div><div><h4>Respond</h4><p>Recomandare: monitorizează stația, izolează-o dacă se repetă. Decizia rămâne la om.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" class="band-mid">
+  <div class="drip" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Problema</p>
+      <h2>IMM-urile sunt ținta preferată și nu au echipă de securitate</h2>
+    </div>
+    <div class="stats">
+      <div class="big"><b>88%</b><p>din breșele la IMM-uri implică ransomware, față de 39% la firmele mari.</p></div>
+      <div class="facts">
+        <p class="fact"><b>~4×</b> mai multe breșe confirmate la IMM-uri decât la firmele mari (2.842 față de 751).</p>
+        <p class="fact"><b>33%</b> din atacurile la IMM-uri folosesc furtul de credențiale, cea mai frecventă tehnică.</p>
+        <p class="fact">Cu o parolă furată, atacatorul arată ca un utilizator normal. Antivirusul nu spune nimic. Nimeni legitim nu are motiv să deschidă o capcană.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px">Sursă: Verizon DBIR 2025, SMB Snapshot (IMM = sub 1.000 de angajați).</p>
+  </div>
+</section>
+
+<!-- CUM FUNCȚIONEAZĂ -->
+<section id="cum">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cum funcționează</p>
+      <h2>Patru pași, de la capcană la decizie</h2>
+      <p class="lede">Totul rulează pe documente fictive, într-un mediu autorizat. Nu colectăm date reale ale firmei.</p>
+    </div>
+    <div class="four">
+      <div class="card"><p class="k">01 · DETECT</p><h3>Capcane</h3><p>Documente fictive CSV, Word și PDF, generate automat și puse într-un folder monitorizat. Orice atingere apare în aproximativ 2 secunde.</p></div>
+      <div class="card"><p class="k">02 · VERIFY</p><h3>Dovadă</h3><p>HoneyHealth testează tot lanțul, de la fișier la alertă, și verifică amprenta SHA-256. Afișăm VERIFIED doar când am dovedit.</p></div>
+      <div class="card"><p class="k">03 · UNDERSTAND</p><h3>Context</h3><p>Incidente cu scor de risc de la 0 la 100 și motivul scorului. Evenimentele de test nu se amestecă cu incidentele reale.</p></div>
+      <div class="card"><p class="k">04 · RESPOND</p><h3>Recomandare</h3><p>Monitorizare sau izolarea stației. Sistemul recomandă, iar decizia rămâne la om.</p></div>
+    </div>
+    <div class="pipe" aria-label="Fluxul datelor">
+      <span class="n">Document-capcană</span><span class="a">→</span><span class="n">Agent Python (Kali)</span><span class="a">→</span><span class="n">API REST</span><span class="a">→</span><span class="n">SQLite + HoneyHealth</span><span class="a">→</span><span class="n">Dashboard</span>
+    </div>
+    <p class="claim">Nu doar detectăm. Dovedim că detectăm.</p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="band-mid">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Dashboard</p>
+      <h2>Starea protecției și incidentele, într-o singură privire</h2>
+      <p class="lede">Panoul din browser se actualizează la aproximativ 2 secunde. Mai jos e o ilustrație a ecranelor, cu date fictive, nu o captură reală.</p>
+    </div>
+    <div class="dash" role="img" aria-label="Ilustrație a dashboardului: stare HoneyHealth, timeline de incidente și detaliile unui incident">
+      <div class="dash-top"><b>HoneyShift</b><span class="badge b-ok">Conectat</span><span class="tag">ilustrație · date fictive</span></div>
+      <div class="dash-grid">
+        <div class="pane">
+          <h4>HoneyHealth</h4>
+          <div class="health">
+            <b class="v">VERIFIED</b>
+            <div class="kv"><span>Agent</span><span>ONLINE</span></div>
+            <div class="kv"><span>Heartbeat</span><span>la 5 s</span></div>
+            <div class="kv"><span>Offline după</span><span>20 s</span></div>
+            <div class="kv"><span>Integritate</span><span>3 / 3 OK</span></div>
+          </div>
+          <span class="btn-mini am">Run Health Test</span>
+          <p class="note">Testul e marcat ca test și nu creează incidente.</p>
+        </div>
+        <div class="pane">
+          <h4>Timeline incidente</h4>
+          <div class="inc sel"><i></i><div><b>Acces la Employee_Salaries.csv</b><span>14:02:11 · 2 evenimente · risc 85</span></div><span class="badge b-high">HIGH</span></div>
+          <div class="inc m"><i></i><div><b>Modificare Passwords_Backup.docx</b><span>13:41:50 · 1 eveniment · risc 70</span></div><span class="badge b-med">OPEN</span></div>
+          <div class="inc r"><i></i><div><b>Mutare Client_Contracts.pdf</b><span>11:20:07 · 1 eveniment · risc 50</span></div><span class="badge b-ok">RESOLVED</span></div>
+        </div>
+        <div class="pane">
+          <h4>Detalii incident</h4>
+          <ul class="ev">
+            <li><b>FILE_OPENED</b> Employee_Salaries.csv<br>inotify · 14:02:11</li>
+            <li><b>FILE_MODIFIED</b> Employee_Salaries.csv<br>inotify · 14:02:14</li>
+          </ul>
+          <span class="btn-mini">Resolve</span>
+        </div>
+      </div>
+    </div>
+    <div class="three">
+      <div class="card"><p class="k">STARE</p><h3>HoneyHealth</h3><p>VERIFIED, DEGRADED sau UNVERIFIED, plus starea agentului și butonul pentru testul controlat.</p></div>
+      <div class="card"><p class="k">CRONOLOGIE</p><h3>HoneyTimeline</h3><p>Evenimentele corelate în incidente, în ordine cronologică, cu status deschis sau rezolvat.</p></div>
+      <div class="card"><p class="k">DETALII</p><h3>Pe incident</h3><p>Tipul evenimentului, documentul, sursa și ora. Dacă sursa nu oferă procesul sau utilizatorul, apare „necunoscut", nu o valoare inventată.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CE MERGE ACUM -->
+<section id="stare">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Stare reală</p>
+      <h2>Ce funcționează acum și ce e în dezvoltare</h2>
+      <p class="lede">Separăm deschis ce am demonstrat de ce e doar construit sau planificat. Nu prezentăm drept gata ce nu am testat.</p>
+    </div>
+    <div class="board">
+      <div class="col now">
+        <h3>Funcționează în demo <span class="badge b-ok">GATA</span></h3>
+        <ul>
+          <li>Capcane CSV, Word și PDF generate automat</li>
+          <li>Agent pe Kali, alertă în aproximativ 2 s<small>Detectăm acces la fișiere prin inotify</small></li>
+          <li>HoneyHealth: self-test și heartbeat<small>Agent offline după 20 s fără heartbeat</small></li>
+          <li>Integritate SHA-256 pe fiecare capcană</li>
+          <li>Incidente cu scor de risc</li>
+          <li>Dashboard live, cu actualizare la ~2 s</li>
+          <li>Raport de incident .md și .pdf <span class="badge b-med">PARȚIAL</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Construit, în integrare <span class="badge b-med">NEINTEGRAT</span></h3>
+        <ul>
+          <li>Coverage proof<small>Procentul de acoperire verificat</small></li>
+          <li>Etichete MITRE ATT&amp;CK</li>
+          <li>Alerte pe Telegram</li>
+          <li>HoneyAI local pentru alegerea capcanelor</li>
+          <li>API key și HTTPS</li>
+          <li>IP-ul atacatorului</li>
+        </ul>
+        <p class="note">Cod scris în ramuri separate, netestat încă pe sistemul de demo.</p>
+      </div>
+      <div class="col">
+        <h3>În plan <span class="badge b-plan">ESTIMARE</span></h3>
+        <ul>
+          <li>auditd: cine și ce proces a atins fișierul</li>
+          <li>Separarea citirii de deschidere</li>
+          <li>Alertă „agent oprit"</li>
+          <li>Mai multe stații și conturi multi-utilizator</li>
+          <li>Panou pentru parteneri IT</li>
+        </ul>
+        <p class="note">Duratele sunt estimări ale echipei.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px"><b>Limite cunoscute.</b> Detectăm interacțiuni cu fișiere-capcană pe Linux. Nu acoperim Active Directory, cloud, OT sau rețea. inotify nu oferă procesul și utilizatorul, de aceea apar ca „necunoscut" până la auditd. Watchdog și hashing nu detectează singure orice citire.</p>
+  </div>
+</section>
+
+<!-- PIAȚA -->
+<section id="piata" class="band-light">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Piața și clientul țintă</p>
+      <h2>O piață în creștere și o lege care obligă firmele să se pregătească</h2>
+    </div>
+    <div class="nums">
+      <div class="card"><b>$2,4 mld.</b><p>piața globală de deception în 2025, estimată la $7,9 mld. în 2033 (16,9% pe an).</p></div>
+      <div class="card"><b>~536.000</b><p>IMM-uri în România (2022). La o penetrare de 1%, prețul nostru ar însemna circa €4 mil. pe an (calcul ilustrativ al echipei).</p></div>
+      <div class="card"><b>€10 mil.</b><p>sau 2% din cifra de afaceri: amenda maximă NIS2 pentru entități esențiale (€7 mil. sau 1,4% pentru cele importante).</p></div>
+    </div>
+    <p class="who"><b>Cine cumpără primul:</b> clinici și cabinete, firme de contabilitate, transport și logistică, mici producători și furnizori ai firmelor reglementate NIS2.</p>
+    <p class="note">NIS2 vizează în general firme medii și mari din sectoare reglementate. Un IMM mic intră de multe ori indirect, ca furnizor al lor. Încadrarea se confirmă cu un jurist. Surse: Grand View Research, Statista, OUG 155/2024.</p>
+  </div>
+</section>
+
+<!-- COMPETITORI -->
+<section id="competitori">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Competitori</p>
+      <h2>Ne diferențiem prin dovadă, nu prin acoperire</h2>
+    </div>
+    <div class="band-light" style="padding:0;border-radius:16px">
+      <div class="tbl" tabindex="0" role="region" aria-label="Tabel comparativ cu competitorii">
+        <table>
+          <thead><tr><th>Criteriu</th><th class="us">HoneyShift</th><th>Thinkst Canary</th><th>Tracebit</th><th>Zscaler, Proofpoint, SentinelOne</th></tr></thead>
+          <tbody>
+            <tr><td>Preț</td><td class="us">~€790/an (estimare)</td><td>~$9.945/an (median)</td><td>$0 sau de la $999/lună</td><td>La cerere</td></tr>
+            <tr><td>Documente-capcană</td><td class="us">Da, cu date fictive</td><td>Tokene</td><td>Limitat în Essentials</td><td>Da</td></tr>
+            <tr><td>Dovadă că detecția merge</td><td class="us">Da (HoneyHealth)</td><td>Nemenționat*</td><td>Nemenționat*</td><td>Nemenționat*</td></tr>
+            <tr><td>Scor de risc explicat</td><td class="us">Da, pe factori</td><td>Nemenționat*</td><td>Nemenționat*</td><td>Parțial</td></tr>
+            <tr><td>Raport pentru NIS2</td><td class="us">Parțial (.md și .pdf)</td><td>Nemenționat*</td><td>Nemenționat*</td><td>Nemenționat*</td></tr>
+            <tr><td>Acoperire</td><td class="us">Doar fișiere pe Linux</td><td>Rețea, VM, cloud</td><td>Cloud, Kubernetes, Okta</td><td>IT, OT, cloud, AD</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">* Nemenționat = nu apare în sursele publice consultate (6 dec. 2026). Nu afirmăm că un competitor nu are funcția. Thinkst: estimare Vendr. Tracebit: pagina oficială. Prețul HoneyShift este estimarea noastră.</p>
+  </div>
+</section>
+
+<!-- DIFERENȚIATORI -->
+<section class="band-mid">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">De ce HoneyShift</p>
+      <h2>Cinci motive pentru care un IMM ne alege</h2>
+    </div>
+    <ul class="why">
+      <li><b>1 · Verificat</b><p>Self-test pe același drum ca un atac real. Coverage proof (% acoperire) este construit, în integrare.</p><span class="badge b-ok">Funcționează în demo</span></li>
+      <li><b>2 · Explicabil</b><p>„De ce acest scor", punct cu punct. Etichetele MITRE ATT&amp;CK sunt construite, în integrare.</p><span class="badge b-ok">Funcționează în demo</span></li>
+      <li><b>3 · Pregătit pentru NIS2</b><p>Raport de incident exportabil în .md și .pdf. Termenele de notificare către DNSC sunt în plan.</p><span class="badge b-med">Parțial în demo</span></li>
+      <li><b>4 · Capcane la trend</b><p>HoneyAI local alege capcana după trendurile de atac, iar HoneyHealth o verifică imediat.</p><span class="badge b-plan">Construit, în integrare</span></li>
+      <li><b>5 · Simplu pentru IMM</b><p>O singură mașină Linux și o singură comandă de pornire. Recomandă răspunsul, nu îl execută.</p><span class="badge b-plan">Construit, în integrare</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ETAPE -->
+<section id="etape" class="band-light">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Etape și roadmap</p>
+      <h2>Patru etape, de la demo la produs</h2>
+      <p class="lede">Etapa 1 este demonstrată. Duratele etapelor 2–4 sunt estimări ale echipei.</p>
+    </div>
+    <div class="stages">
+      <div class="stage"><div class="card"><p class="k">ETAPA 1 · GATA</p><h3>MVP demonstrat</h3><p class="when">48 de ore</p><ul><li>Capcane CSV, Word, PDF</li><li>Agent pe Kali, alertă în ~2 s</li><li>HoneyHealth și SHA-256</li><li>Incidente cu scor</li><li>Dashboard live, raport .md și .pdf</li></ul></div></div>
+      <div class="stage est"><div class="card"><p class="k">ETAPA 2 · ESTIMARE</p><h3>Încredere și dovadă</h3><p class="when">Săptămânile 1–4</p><ul><li>Coverage proof</li><li>Etichete MITRE ATT&amp;CK</li><li>Alerte pe Telegram</li><li>API key și HTTPS</li><li>IP-ul atacatorului</li></ul></div></div>
+      <div class="stage est"><div class="card"><p class="k">ETAPA 3 · ESTIMARE</p><h3>Precizie</h3><p class="when">Lunile 2–4</p><ul><li>auditd: cine și ce proces</li><li>Citire față de deschidere</li><li>Alertă „agent oprit"</li><li>Conținut potrivit cu numele</li><li>Calibrarea scorului, HoneyAI</li></ul></div></div>
+      <div class="stage est"><div class="card"><p class="k">ETAPA 4 · ESTIMARE</p><h3>Scalare</h3><p class="when">Lunile 5–12</p><ul><li>Mai multe stații în rețea</li><li>Personalizare pe firmă</li><li>Conturi multi-utilizator</li><li>Panou pentru parteneri IT</li></ul></div></div>
+    </div>
+    <div class="targets">
+      <h3>Planul pe 12 luni: ținte de lucru</h3>
+      <div class="tgt">
+        <div class="card"><p class="k">LUNILE 0–3</p><b>5 piloți</b><p>Clinică, contabilitate, transport. Integrăm etapa 2.</p></div>
+        <div class="card"><p class="k">LUNILE 3–6</p><b>10 clienți</b><p>auditd, audit extern pe API, primele abonamente Business.</p></div>
+        <div class="card"><p class="k">LUNILE 6–9</p><b>25 clienți</b><p>Mai multe stații, raport NIS2 cu termene DNSC, primul partener IT.</p></div>
+        <div class="card"><p class="k">LUNILE 9–12</p><b>~60 clienți</b><p>~€47.000 pe an recurent. Personalizare pe sector, 2–3 parteneri.</p></div>
+      </div>
+      <p class="note">Țintele sunt estimări ale echipei, nu promisiuni. €47.400 = 60 × €790.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREȚURI -->
+<section id="preturi">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Prețuri</p>
+      <h2>Abonament anual, de ~12 ori mai ieftin</h2>
+      <span class="est-flag">Toate prețurile sunt estimări ale echipei, nevalidate cu clienți.</span>
+    </div>
+    <div class="price">
+      <div class="card tier"><p class="k" style="color:var(--amber)">COMMUNITY</p><div class="p">€0 <small>gratuit, fără termen</small></div><ul><li>1 stație, 3 capcane</li><li>Self-hosted, fără suport</li><li>Aduce utilizatori și feedback</li></ul></div>
+      <div class="card tier rec"><p class="k" style="color:var(--amber)">BUSINESS · RECOMANDAT</p><div class="p">~€790 <small>pe an, plătit anual</small></div><ul><li>2 luni gratis față de €79 lunar</li><li>Până la 10 stații</li><li>Coverage proof, MITRE, Telegram</li><li>Raport NIS2 și suport</li></ul></div>
+      <div class="card tier"><p class="k" style="color:var(--amber)">PARTENER IT (MSP)</p><div class="p">~€2.500 <small>pe an</small></div><ul><li>Pentru 10 firme-client (€250 pe firmă)</li><li>Panou multi-client</li><li>Vindem prin firmele de IT</li><li>Marjă pentru partener</li></ul></div>
+    </div>
+    <p class="cmp">Pentru comparație: Thinkst ~$9.945 pe an, Tracebit de la ~$12.000 pe an ($999 pe lună × 12). Business la noi: ~€790 pe an. Exemplu ilustrativ: 100 de clienți Business ≈ €79.000 pe an, venit recurent.</p>
+    <p class="note" style="margin-top:12px">Competitori: Vendr (estimare) și tracebit.com. Cursul euro-dolar nu e luat în calcul. Funcțiile din planul Business includ elemente încă în integrare, vezi „Ce merge acum".</p>
+  </div>
+</section>
+
+<!-- ECHIPA -->
+<section id="echipa" class="band-light">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Echipa</p>
+      <h2>Trei membri, trei roluri, un MVP în 48 de ore</h2>
+      <p class="lede">Echipă la început de drum, cu cod funcțional și un plan clar pentru următoarele 12 luni.</p>
+    </div>
+    <div class="team">
+      <div class="card"><p class="role">M1 · CYBERSECURITY</p><h3>Strîmbu Romulus-Bogdan</h3><p>Agent Python pe Kali Linux, generator de capcane, integritate SHA-256, heartbeat.</p><a class="tel" href="tel:+40786343200">0786 343 200</a></div>
+      <div class="card"><p class="role">M2 · BACKEND</p><h3>Popovici Albert</h3><p>API REST, SQLite, HoneyHealth, scor de risc și corelarea incidentelor.</p><a class="tel" href="tel:+40756822269">0756 822 269</a></div>
+      <div class="card"><p class="role">M3 · FRONTEND</p><h3>Rus Marius-Andrei</h3><p>Dashboard, timeline-ul de incidente, vizualizarea alertelor și prezentarea.</p><a class="tel" href="tel:+40753404525">0753 404 525</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CE CERE ECHIPA -->
+<section id="cerem" class="ask">
+  <div class="wrap">
+    <p class="eyebrow">Ce cerem</p>
+    <h2>Finanțare, mentorat și un client pilot</h2>
+    <div class="ask-grid">
+      <div class="ask-card"><p class="k">FINANȚARE</p><b class="amt">[€ ___]</b><p>Propunere de folosire: 40% dezvoltare (auditd, multi-stație), 25% audit de securitate extern, 20% piloți și vânzări, 15% infrastructură și juridic.</p></div>
+      <div class="ask-card"><p class="k">MENTORAT</p><h3>Securitate, NIS2, vânzări</h3><p>Ajutor pentru conformitatea NIS2, pentru un audit al codului și pentru primele vânzări B2B către IMM-uri.</p></div>
+      <div class="ask-card"><p class="k">CLIENT PILOT</p><h3>Prima firmă reală</h3><p>O clinică, o firmă de contabilitate sau una de transport: 3 luni gratuite, în schimbul feedbackului și al unei referințe.</p></div>
+    </div>
+    <p class="contact">Contact echipă: <span>[adresa de e-mail, de completat]</span></p>
+    <p class="note" style="margin-top:12px;color:#2B1D00">Împărțirea fondurilor este o propunere a echipei. Suma și datele de contact se completează înainte de prezentare.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="HoneyShift"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 477.4 137.5" role="img" aria-label="HoneyShift" xmlns:c2pa="http://c2pa.org/manifest"><defs>
+<linearGradient id="hscf" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFE493"/><stop offset=".45" stop-color="#F8BC24"/><stop offset="1" stop-color="#E39A0B"/></linearGradient>
+<linearGradient id="hsof" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F9C957"/><stop offset=".5" stop-color="#EBA118"/><stop offset="1" stop-color="#C77A08"/></linearGradient>
+<linearGradient id="hsdf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77A08"/><stop offset=".55" stop-color="#E9A01A"/><stop offset="1" stop-color="#F8BC24"/></linearGradient>
+<linearGradient id="hsgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="hswf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDD7A"/><stop offset="1" stop-color="#F2A81D"/></linearGradient></defs><path d="M47.00 104.50 L47.00 106.90 C47.00 111.30 49.80 112.50 49.80 117.70 L49.80 124.90 A6.00 6.00 0 1 0 57.80 124.90 L57.80 117.70 C57.80 112.50 60.60 111.30 60.60 106.90 L60.60 104.50 Z" fill="url(#hsdf)" stroke-linejoin="round"/><rect x="51.40" y="116.90" width="1.40" height="10.00" rx="0.60" fill="#fff" fill-opacity=".5"/><polygon points="103.80,75.07 95.40,89.62 78.60,89.62 70.20,75.07 78.60,60.52 95.40,60.52" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="97.42,73.07 92.21,82.09 81.79,82.09 76.58,73.07 81.79,64.05 92.21,64.05" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,92.39 65.40,106.94 48.60,106.94 40.20,92.39 48.60,77.84 65.40,77.84" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="67.42,90.39 62.21,99.41 51.79,99.41 46.58,90.39 51.79,81.37 62.21,81.37" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="43.80,75.07 35.40,89.62 18.60,89.62 10.20,75.07 18.60,60.52 35.40,60.52" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="37.42,73.07 32.21,82.09 21.79,82.09 16.58,73.07 21.79,64.05 32.21,64.05" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="43.80,40.43 35.40,54.98 18.60,54.98 10.20,40.43 18.60,25.88 35.40,25.88" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="37.42,38.43 32.21,47.45 21.79,47.45 16.58,38.43 21.79,29.41 32.21,29.41" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,23.11 65.40,37.66 48.60,37.66 40.20,23.11 48.60,8.56 65.40,8.56" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="67.42,21.11 62.21,30.13 51.79,30.13 46.58,21.11 51.79,12.09 62.21,12.09" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="103.80,40.43 95.40,54.98 78.60,54.98 70.20,40.43 78.60,25.88 95.40,25.88" fill="url(#hsof)" stroke="url(#hsof)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="97.42,38.43 92.21,47.45 81.79,47.45 76.58,38.43 81.79,29.41 92.21,29.41" fill="url(#hsgf)" fill-opacity=".55" stroke="url(#hsgf)" stroke-width="2.00" stroke-linejoin="round" opacity=".6"/><polygon points="73.80,57.75 65.40,72.30 48.60,72.30 40.20,57.75 48.60,43.20 65.40,43.20" fill="url(#hscf)" stroke="url(#hscf)" stroke-width="3.20" stroke-linejoin="round"/><polygon points="68.09,55.75 62.54,65.35 51.46,65.35 45.91,55.75 51.46,46.15 62.54,46.15" fill="url(#hsgf)" stroke="url(#hsgf)" stroke-width="2.40" stroke-linejoin="round"/><path d="M49.00 58.55 L55.00 64.95 L66.20 51.35" fill="none" stroke="#4A2800" stroke-width="4.20" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="49.80" cy="47.75" rx="2.60" ry="1.40" fill="#fff" fill-opacity=".85" transform="rotate(-25 49.80 47.75)"/><path d="M159.936 79.50861615137755V37.26861615137755H170.24V79.50861615137755ZM132.416 79.50861615137755V37.26861615137755H142.72V79.50861615137755ZM138.688 62.35661615137755V54.03661615137755H164.096V62.35661615137755Z M192.96 80.40461615137755Q187.84 80.40461615137755 183.904 78.42061615137754Q179.968 76.43661615137755 177.728 72.46861615137755Q175.488 68.50061615137756 175.488 62.54861615137755Q175.488 56.59661615137755 177.728 52.66061615137755Q179.968 48.72461615137755 183.93599999999998 46.77261615137755Q187.904 44.82061615137755 193.024 44.82061615137755Q198.144 44.82061615137755 202.112 46.80461615137755Q206.07999999999998 48.78861615137755 208.32 52.72461615137755Q210.56 56.66061615137755 210.56 62.61261615137755Q210.56 68.69261615137755 208.256 72.66061615137755Q205.952 76.62861615137756 201.952 78.51661615137755Q197.952 80.40461615137755 192.96 80.40461615137755ZM193.28 72.91661615137755Q195.584 72.91661615137755 197.12 71.86061615137756Q198.656 70.80461615137756 199.424 68.62861615137756Q200.192 66.45261615137755 200.192 63.25261615137755Q200.192 59.860616151377556 199.36 57.52461615137756Q198.528 55.18861615137755 196.89600000000002 53.940616151377554Q195.264 52.69261615137755 192.704 52.69261615137755Q190.528 52.69261615137755 188.95999999999998 53.74861615137755Q187.392 54.80461615137755 186.624 56.980616151377546Q185.856 59.15661615137755 185.856 62.42061615137755Q185.856 67.66861615137755 187.808 70.29261615137756Q189.76 72.91661615137755 193.28 72.91661615137755Z M215.296 79.50861615137755V59.15661615137755V45.71661615137755H223.616L223.744 55.63661615137755H225.024Q225.856 52.05261615137755 227.392 49.62061615137755Q228.928 47.18861615137755 231.296 46.00461615137755Q233.66400000000002 44.82061615137755 236.864 44.82061615137755Q242.816 44.82061615137755 245.92000000000002 48.980616151377546Q249.024 53.14061615137755 249.024 62.22861615137755V79.50861615137755H238.656V63.38061615137755Q238.656 58.13261615137755 237.152 55.73261615137755Q235.648 53.33261615137755 232.704 53.33261615137755Q230.272 53.33261615137755 228.704 54.80461615137755Q227.136 56.27661615137755 226.368 58.708616151377555Q225.6 61.14061615137755 225.6 64.14861615137755V79.50861615137755Z M271.23199999999997 80.40461615137755Q267.008 80.40461615137755 263.67999999999995 79.28461615137755Q260.352 78.16461615137756 258.01599999999996 75.98861615137756Q255.67999999999998 73.81261615137755 254.464 70.61261615137755Q253.248 67.41261615137755 253.248 63.25261615137755Q253.248 59.220616151377556 254.432 55.82861615137755Q255.61599999999999 52.43661615137755 257.82399999999996 49.97261615137755Q260.032 47.50861615137755 263.264 46.16461615137755Q266.496 44.82061615137755 270.52799999999996 44.82061615137755Q274.62399999999997 44.82061615137755 277.72799999999995 46.13261615137755Q280.832 47.44461615137755 282.84799999999996 50.00461615137755Q284.864 52.56461615137755 285.82399999999996 56.24461615137755Q286.784 59.92461615137755 286.464 64.66061615137755L260.032 64.85261615137755V59.476616151377556L280.57599999999996 59.28461615137755L276.928 61.78061615137755Q277.376 58.580616151377555 276.544 56.56461615137755Q275.712 54.54861615137755 274.11199999999997 53.62061615137755Q272.512 52.69261615137755 270.656 52.69261615137755Q268.416 52.69261615137755 266.72 53.90861615137755Q265.024 55.12461615137755 264.06399999999996 57.428616151377554Q263.104 59.732616151377556 263.104 63.06061615137755Q263.104 68.30861615137755 265.376 70.67661615137754Q267.64799999999997 73.04461615137755 271.168 73.04461615137755Q272.896 73.04461615137755 274.048 72.56461615137755Q275.2 72.08461615137755 275.936 71.34861615137754Q276.67199999999997 70.61261615137755 277.08799999999997 69.71661615137755Q277.504 68.82061615137755 277.76 67.98861615137756L286.71999999999997 69.90861615137756Q286.20799999999997 72.27661615137755 285.08799999999997 74.19661615137755Q283.96799999999996 76.11661615137756 282.08 77.52461615137756Q280.192 78.93261615137756 277.536 79.66861615137756Q274.88 80.40461615137755 271.23199999999997 80.40461615137755Z M304.448 91.28461615137755Q301.888 91.28461615137755 299.2 90.83661615137754Q296.512 90.38861615137755 294.11199999999997 89.52461615137756Q291.712 88.66061615137755 289.984 87.25261615137755L292.48 78.10061615137755Q294.72 80.21261615137755 297.88800000000003 81.23661615137755Q301.056 82.26061615137755 304.0 82.26061615137755Q307.392 82.26061615137755 309.6 80.94861615137755Q311.808 79.63661615137755 312.99199999999996 76.91661615137755Q314.176 74.19661615137755 314.368 70.16461615137756L314.688 64.59661615137755H313.152Q312.576 68.75661615137756 311.136 71.38061615137755Q309.696 74.00461615137755 307.488 75.25261615137755Q305.28 76.50061615137756 302.272 76.50061615137756Q298.56 76.50061615137756 296.06399999999996 74.64461615137756Q293.568 72.78861615137755 292.32 69.04461615137755Q291.072 65.30061615137755 291.072 59.732616151377556V45.71661615137755H301.44V57.172616151377554Q301.44 63.06061615137755 302.624 65.58861615137755Q303.808 68.11661615137756 306.368 68.11661615137756Q307.712 68.11661615137756 308.79999999999995 67.34861615137756Q309.888 66.58061615137755 310.65599999999995 65.17261615137755Q311.424 63.76461615137755 311.84 61.748616151377554Q312.256 59.732616151377556 312.256 57.23661615137755V45.71661615137755H322.56V70.54861615137756Q322.56 74.58061615137755 321.824 77.90861615137754Q321.088 81.23661615137755 319.648 83.73261615137756Q318.20799999999997 86.22861615137755 316.032 87.92461615137755Q313.856 89.62061615137755 310.976 90.45261615137755Q308.096 91.28461615137755 304.448 91.28461615137755Z" fill="url(#hswf)"/><path d="M346.30400000000003 80.40461615137755Q342.208 80.40461615137755 338.88 79.63661615137755Q335.552 78.86861615137755 333.12 77.30061615137755Q330.688 75.73261615137756 329.28 73.30061615137755Q327.872 70.86861615137755 327.616 67.66861615137755L336.64 64.66061615137755Q336.832 67.34861615137756 338.176 69.14061615137754Q339.52 70.93261615137754 341.79200000000003 71.79661615137755Q344.064 72.66061615137755 346.88 72.66061615137755Q349.568 72.66061615137755 351.392 71.98861615137756Q353.216 71.31661615137756 354.144 70.26061615137755Q355.072 69.20461615137755 355.072 67.98861615137756Q355.072 66.58061615137755 353.856 65.65261615137754Q352.64 64.72461615137755 350.528 64.05261615137755Q348.416 63.38061615137755 345.6 62.74061615137755Q342.4 61.97261615137755 339.328 61.07661615137755Q336.25600000000003 60.18061615137755 333.76 58.74061615137755Q331.264 57.300616151377554 329.824 55.028616151377555Q328.384 52.75661615137756 328.384 49.300616151377554Q328.384 45.39661615137755 330.36800000000005 42.51661615137755Q332.35200000000003 39.63661615137755 336.192 38.00461615137755Q340.032 36.37261615137755 345.664 36.37261615137755Q351.232 36.37261615137755 355.136 37.97261615137755Q359.04 39.57261615137755 361.15200000000004 42.42061615137755Q363.264 45.26861615137755 363.456 49.044616151377554L354.24 51.66861615137755Q354.24 49.812616151377554 353.632 48.40461615137755Q353.024 46.99661615137755 351.93600000000004 46.068616151377555Q350.848 45.14061615137755 349.24800000000005 44.66061615137755Q347.648 44.18061615137755 345.6 44.18061615137755Q343.168 44.18061615137755 341.472 44.75661615137755Q339.776 45.33261615137755 338.944 46.26061615137755Q338.112 47.18861615137755 338.112 48.40461615137755Q338.112 49.940616151377554 339.424 50.93261615137755Q340.736 51.92461615137755 343.00800000000004 52.596616151377546Q345.28000000000003 53.26861615137755 348.032 53.90861615137755Q350.784 54.48461615137755 353.728 55.348616151377556Q356.672 56.21261615137755 359.232 57.62061615137755Q361.79200000000003 59.02861615137755 363.36 61.428616151377554Q364.928 63.82861615137755 364.928 67.47661615137756Q364.928 71.38061615137755 362.848 74.29261615137756Q360.76800000000003 77.20461615137755 356.608 78.80461615137756Q352.448 80.40461615137755 346.30400000000003 80.40461615137755Z M369.92 79.50861615137755V58.00461615137755V33.428616151377554H380.224V43.98861615137755Q380.224 45.26861615137755 380.128 46.64461615137755Q380.032 48.02061615137755 379.808 49.46061615137755Q379.584 50.90061615137755 379.36 52.37261615137755Q379.136 53.84461615137755 378.816 55.25261615137755H380.352Q381.248 52.116616151377556 382.592 49.78061615137756Q383.936 47.44461615137755 386.11199999999997 46.13261615137755Q388.288 44.82061615137755 391.68 44.82061615137755Q397.696 44.82061615137755 400.672 49.01261615137755Q403.648 53.20461615137755 403.648 61.90861615137755V79.50861615137755H393.28V63.63661615137755Q393.28 58.452616151377555 391.77599999999995 55.860616151377556Q390.272 53.26861615137755 387.2 53.26861615137755Q384.832 53.26861615137755 383.296 54.74061615137755Q381.76 56.21261615137755 380.99199999999996 58.67661615137755Q380.224 61.14061615137755 380.224 64.14861615137755V79.50861615137755Z M409.79200000000003 79.50861615137755V45.71661615137755H420.096V79.50861615137755ZM414.976 40.98061615137756Q412.032 40.98061615137756 410.46399999999994 39.732616151377556Q408.89599999999996 38.48461615137756 408.89599999999996 36.180616151377556Q408.89599999999996 33.74861615137756 410.46399999999994 32.50061615137756Q412.032 31.25261615137756 414.976 31.25261615137756Q417.984 31.25261615137756 419.552 32.50061615137756Q421.12 33.74861615137756 421.12 36.116616151377556Q421.12 38.48461615137756 419.552 39.732616151377556Q417.984 40.98061615137756 414.976 40.98061615137756Z M429.37600000000003 79.50861615137755V58.580616151377555H424.192V51.092616151377555L433.408 51.476616151377556V50.26061615137755Q430.976 49.812616151377554 429.408 48.62861615137756Q427.84000000000003 47.44461615137755 427.136 45.84461615137755Q426.432 44.24461615137755 426.432 42.388616151377555Q426.432 39.57261615137755 427.904 37.556616151377554Q429.37600000000003 35.54061615137755 432.064 34.452616151377555Q434.752 33.364616151377554 438.336 33.364616151377554Q441.47200000000004 33.364616151377554 444.03200000000004 34.10061615137755Q446.592 34.83661615137755 448.12800000000004 35.92461615137755L447.552 45.20461615137755Q445.952 44.11661615137755 443.93600000000004 43.41261615137755Q441.92 42.70861615137755 440.192 42.70861615137755Q438.40000000000003 42.70861615137755 437.184 43.63661615137755Q435.968 44.56461615137755 435.968 46.67661615137755Q435.968 48.34061615137755 436.704 49.172616151377554Q437.44 50.00461615137755 438.528 50.29261615137755Q439.616 50.580616151377555 440.704 50.580616151377555H448.12800000000004V58.580616151377555H439.42400000000004V79.50861615137755Z M464.832 80.34061615137755Q458.88 80.34061615137755 456.06399999999996 77.17261615137755Q453.248 74.00461615137755 453.248 67.02861615137755V53.78061615137755H448.448L448.64 45.78061615137755H452.096Q454.144 45.71661615137755 455.20000000000005 45.14061615137755Q456.25600000000003 44.56461615137755 456.512 42.96461615137755L457.344 38.22861615137755H463.168V45.71661615137755H471.296V54.10061615137755H463.168V66.58061615137755Q463.168 68.75661615137756 464.22400000000005 69.78061615137756Q465.28000000000003 70.80461615137756 467.456 70.80461615137756Q468.672 70.80461615137756 469.76 70.54861615137756Q470.848 70.29261615137756 471.552 69.84461615137755V79.38061615137755Q469.504 80.02061615137755 467.808 80.18061615137755Q466.112 80.34061615137755 464.832 80.34061615137755Z" fill="#F7EBD0"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5OTYwOTVjMy1kNDY5LTQyMzItYjZkMi0wZmI5MGU1OWY1MzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNZTYNAnB4MEW6v+y4mqbm4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MmU0MDg0Yi1lNDFmLTRjZjEtOWNjMi1iMDdiNTM1OWY2NDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxvxT38iVpCf5swfR5mNEKwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1SLcm477ZtXHujNHt7XS1bC1pMRTYa5PtmA/R9LSYkakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHmFM0RUKx3sHpm0EDm2fTUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH01HHX7EsTEmyM/Nn5walfOwemunH9cYo3Izmj1vm6UZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT0RZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk5NjA5NWMzLWQ0NjktNDIzMi1iNmQyLTBmYjkwZTU5ZjUzOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJkMDc3M2NkLTExMjgtNGZkMS1iMDc2LTQ3NjQ4NmE1MTQ5YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDVItybjvtm1ce6M0e3tdLVsLWkxFNhrk+2YD9H0tJiRqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLJ3AZJDsknwqecQAbBOzoszWNl9iE4kqZBSt6Vy9lG+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsNJBWW5YqLKZZm39NRVSqm30uYqAYt+Zu+UFkU82qwF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOS6C6qGCXAM/B863pPMtdCTW5+JyDCK57HjtENd9CsBFTeilUzqVZCBKqx59fICr0Y+HYEVpxbZlR86eMvezaE=</c2pa:manifest></metadata></svg></a>
+        <p class="note" style="margin-top:12px;max-width:34ch">Documente-capcană verificate, pentru firmele mici care nu au echipă de securitate. În cod, proiectul se numește HoneyShare.</p>
+      </div>
+      <div>
+        <h4>Surse publice</h4>
+        <ul>
+          <li><a href="https://www.verizon.com/business/resources/infographics/2025-dbir-smb-snapshot.pdf">Verizon DBIR 2025, SMB Snapshot</a></li>
+          <li><a href="https://www.grandviewresearch.com/industry-analysis/deception-technology-market-report">Grand View Research, deception</a></li>
+          <li><a href="https://statista.com/statistics/880036/number-of-smes-in-romania">Statista, IMM-uri în România</a></li>
+          <li><a href="https://upt.ro/img/files/legislatie/2024/OUG_155_2024.pdf">OUG 155/2024 (NIS2)</a></li>
+          <li><a href="https://www.vendr.com/marketplace/thinkst-canary">Vendr, Thinkst Canary</a></li>
+          <li><a href="https://tracebit.com/pricing">Tracebit, prețuri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Estimările noastre</h4>
+        <ul>
+          <li>Prețurile HoneyShift (€0, ~€790, ~€2.500 pe an)</li>
+          <li>Țintele de clienți și venitul recurent</li>
+          <li>Calculul „1% din IMM-uri"</li>
+          <li>Duratele etapelor 2–4</li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">PoliHack 2026 · Cybersecurity · Digital Security. Date consultate pe 6 decembrie 2026. Toate testele rulează pe documente fictive, în medii autorizate. Termenele NIS2 și încadrarea firmelor se confirmă cu un jurist.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .step'));
+  var file = document.querySelector('#files .file[data-f="0"]');
+  var btn = document.getElementById('sim-btn');
+  var note = document.getElementById('sim-note');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timers = [];
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+  function showAll(){ steps.forEach(function(s){ s.classList.remove('wait'); }); file.classList.add('hit'); }
+  function run(){
+    clear();
+    if (reduce){ showAll(); return; }
+    steps.forEach(function(s){ s.classList.add('wait'); });
+    file.classList.remove('hit');
+    btn.disabled = true;
+    note.textContent = 'Se rulează simularea…';
+    timers.push(setTimeout(function(){ file.classList.add('hit'); steps[0].classList.remove('wait'); }, 500));
+    timers.push(setTimeout(function(){ steps[1].classList.remove('wait'); }, 1500));
+    timers.push(setTimeout(function(){ steps[2].classList.remove('wait'); }, 2500));
+    timers.push(setTimeout(function(){ steps[3].classList.remove('wait'); btn.disabled = false; note.textContent = 'Simulare ilustrativă încheiată. Apasă ca s-o vezi din nou.'; }, 3500));
+  }
+  btn.addEventListener('click', run);
+  showAll();
+})();
+</script>
+</body>
+</html>
